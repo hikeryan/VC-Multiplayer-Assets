@@ -1,0 +1,12 @@
+{
+  "$schema": "./spawn.schema.json",
+  "comment": "Where players appear on joining and after death or arrest. x/y in world units, heading in degrees, spreadRadius = random offset so players do not stack.",
+  "points": [
+    {
+      "x": 402.9,
+      "y": -1558.9,
+      "heading": 26.0
+    }
+  ],
+  "spreadRadius": 5.0
+}
