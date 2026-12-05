@@ -832,6 +832,7 @@ function sendMouse(type, button) {
 	canvasEl.dispatchEvent(new MouseEvent(type, { button, buttons: type === "mousedown" ? 1 << button : 0, bubbles: true, clientX: 10, clientY: 10 }));
 }
 function setupTouch(t) {
+	t = { ...t, buttons: [] };
 	window.vcRenderWidth = t.renderWidth;
 	Module.vcTouch = 1;	// the camera follows the look area only, not the cursor taps move
 	fitCanvas();
