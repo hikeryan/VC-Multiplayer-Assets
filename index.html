@@ -285,7 +285,9 @@ async function loadEagerFiles() {
 			if (chunked) {
 				Module.vcPart = { key: f.path, size: PIECE, buf, done, want: [] };
 				bgProgress(0, f.size);
-				await Promise.all(Array.from({ length: 3 }, piece));
+				await Promise.all(Array.from({
+    length: navigator.maxTouchPoints > 0 ? 1 : 3
+}, piece));
 			}
 			else {
 				// No pieces on this host (a local run): one plain download.
