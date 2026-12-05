@@ -329,7 +329,9 @@ async function loadEagerFiles() {
 		for (const f of files) { out.push([f.path, all.subarray(at, at + f.size)]); at += f.size; }
 		setProgress(0.1);
 	} else {
-		await Promise.all(Array.from({ length: 8 }, worker));
+		await Promise.all(Array.from({
+    length: navigator.maxTouchPoints > 0 ? 2 : 8
+}, worker));
 	}
 	if (start) {
 		setStatus(T("Loading {0}", loadArea()));
