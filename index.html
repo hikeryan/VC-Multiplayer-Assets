@@ -350,12 +350,10 @@ async function loadEagerFiles() {
 const screenRatio = window.devicePixelRatio || 1;
 Object.defineProperty(window, "devicePixelRatio", { get: () => 1 });
 function fitCanvas() {
-	const c = document.getElementById("canvas");
-	// Phones draw fewer pixels: menu.json says how many (window.vcRenderWidth is set once it is read).
-	const k = window.vcRenderWidth ? Math.min(screenRatio, window.vcRenderWidth / window.innerWidth) : Math.max(1, Math.min(screenRatio, 2560 / window.innerWidth));
-	c.style.width = Math.round(window.innerWidth * k) + "px";
-	c.style.height = Math.round(window.innerHeight * k) + "px";
-	c.style.transform = `scale(${1 / k})`;
+    const c = document.getElementById("canvas");
+    c.style.width = window.innerWidth + "px";
+    c.style.height = window.innerHeight + "px";
+    c.style.transform = "none";
 }
 fitCanvas();
 window.addEventListener("resize", fitCanvas);
