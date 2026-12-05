@@ -535,7 +535,9 @@ function onNet(text) {
 setInterval(() => { if (net.up) outbox.push(JSON.stringify({ t: "ping", n: performance.now() })); }, 2000);
 
 let typing = false;
-const isTouch = false;
+const isTouch = params.get("touch") === "1" ||
+    matchMedia("(pointer: coarse)").matches ||
+    navigator.maxTouchPoints > 0;
 // Names over the other players. The engine says where each one is on every frame.
 const tagEls = new Map();
 let tagsSeen = new Set();
