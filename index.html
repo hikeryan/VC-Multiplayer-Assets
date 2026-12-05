@@ -218,7 +218,9 @@ async function loadEagerFiles() {
 	Module.vcRangedMap = new Map(ranged.map((f) => [f.path, f.size]));
 	const out = [];
 	let next = 0, doneBytes = 0;
-	const memory = [];
+	const memory = ranged.filter(
+    (f) => f.memory && f.path === "models/gta3.img"
+);
 	const totalBytes = files.reduce((n, f) => n + f.size, 0);
 	// Image files flagged "memory" are downloaded whole and kept in the page, so that
 	// streaming never waits on the network while playing. The browser keeps them between visits.
