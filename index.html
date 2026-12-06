@@ -220,7 +220,7 @@ async function loadEagerFiles() {
 	const lowMemory = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 	let next = 0, doneBytes = 0;
 	let streamModels = false;
-	if (lowMemory && !params.has("fullmodels") && "serviceWorker" in navigator) {
+if (!params.has("fullmodels") && "serviceWorker" in navigator) {
 		try {
 			await navigator.serviceWorker.register("./model-stream.js");
 			await navigator.serviceWorker.ready;
